@@ -1,11 +1,11 @@
 {
 	"items": [
 		{
-			"id": "velocity-welcome-1",
-			"title": "Welcome to Javenly Velocity",
-			"message": "Javenly Velocity is the only IDE you will ever Need. From everyone at Javenly Innovations, we sincerely thank you for choosing Javenly.",
+			"id": "velocity-1.1-release",
+			"title": "Velocity 1.1 Released",
+			"message": "New rounded UI, custom icons, and faster startup.",
 			"severity": "info",
-			"url": "https://github.com/javenly/velocity",
+			"url": "https://github.com/javenly/velocity/releases",
 			"date": "2026-12-25"
 		}
 	]
