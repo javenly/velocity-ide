@@ -3,7 +3,7 @@
 		{
 			"id": "velocity-welcome-1",
 			"title": "Welcome to Javenly Velocity",
-			"message": "Edit news.json in your repository and push to publish announcements to all Velocity users.",
+			"message": "Javenly Velocity is the only IDE you will ever Need. From everyone at Javenly Innovations, we sincerely thank you for choosing Javenly.",
 			"severity": "info",
 			"url": "https://github.com/javenly/velocity",
 			"date": "2026-12-25"
