@@ -1,0 +1,184 @@
+/*---------------------------------------------------------------------------------------------
+ *  Copyright (c) Javenly. All rights reserved.
+ *  Licensed under the MIT License. See License.txt in the project root for license information.
+ *--------------------------------------------------------------------------------------------*/
+
+/* Javenly Velocity — Modern UI Polish Layer */
+.monaco-workbench {
+	--velocity-radius-sm: 6px;
+	--velocity-radius-md: 8px;
+	--velocity-radius-lg: 12px;
+	--velocity-accent-blue: #00a8ff;
+	--velocity-accent-red: #f0392b;
+	--velocity-accent-gradient: linear-gradient(90deg, var(--velocity-accent-blue), var(--velocity-accent-red));
+}
+
+/* Rounded, softly elevated editor tabs */
+.monaco-workbench .part.editor > .content .editor-group-container > .title .tabs-container > .tab {
+	border-radius: var(--velocity-radius-md) var(--velocity-radius-md) 0 0;
+	margin-top: 3px;
+	margin-right: 2px;
+	transition: background-color 140ms ease, color 140ms ease, border-radius 140ms ease;
+}
+
+/* Velocity gradient accent indicator on active tab */
+.monaco-workbench .part.editor > .content .editor-group-container > .title .tabs-container > .tab.active > .tab-border-top-container {
+	height: 2px;
+	background: var(--velocity-accent-gradient) !important;
+	border-radius: 2px 2px 0 0;
+}
+
+/* Rounded activity bar icons with smooth pill hover */
+.monaco-workbench .part.activitybar > .content :not(.monaco-menu) > .monaco-action-bar .action-item {
+	margin: 2px 4px;
+}
+
+.monaco-workbench .part.activitybar > .content :not(.monaco-menu) > .monaco-action-bar .action-label {
+	border-radius: 10px;
+	transition: background-color 140ms ease, color 140ms ease, transform 120ms ease;
+}
+
+.monaco-workbench .part.activitybar > .content :not(.monaco-menu) > .monaco-action-bar .action-item:hover .action-label {
+	background-color: var(--vscode-toolbar-hoverBackground, rgba(128, 128, 128, 0.14));
+}
+
+.monaco-workbench .part.activitybar > .content :not(.monaco-menu) > .monaco-action-bar .action-item.checked .active-item-indicator:before {
+	border-left-color: var(--velocity-accent-blue) !important;
+	border-radius: 2px;
+}
+
+/* Rounded pill badges */
+.monaco-workbench .badge .badge-content {
+	border-radius: 999px;
+}
+
+/* Rounded list & explorer tree rows */
+.monaco-workbench .monaco-list .monaco-list-row {
+	border-radius: var(--velocity-radius-sm);
+	transition: background-color 100ms ease;
+}
+
+/* Rounded Command Palette / Quick Input */
+.monaco-workbench .quick-input-widget {
+	border-radius: var(--velocity-radius-lg);
+	overflow: hidden;
+	box-shadow: 0 12px 32px rgba(0, 0, 0, 0.36);
+}
+
+/* Rounded notification toasts */
+.monaco-workbench .notifications-toasts .notification-toast {
+	border-radius: 10px;
+	overflow: hidden;
+	box-shadow: 0 8px 24px rgba(0, 0, 0, 0.28);
+}
+
+/* Rounded context menus & dropdown items */
+.monaco-workbench .context-view .monaco-menu,
+.monaco-workbench .monaco-menu-container .monaco-scrollable-element {
+	border-radius: 10px;
+}
+
+.monaco-workbench .monaco-menu .monaco-action-bar.vertical .action-menu-item {
+	border-radius: var(--velocity-radius-sm);
+	margin: 1px 4px;
+}
+
+/* Rounded buttons, inputs & select boxes */
+.monaco-workbench .monaco-button {
+	border-radius: var(--velocity-radius-sm);
+	transition: background-color 120ms ease, transform 80ms ease;
+}
+
+.monaco-workbench .monaco-inputbox {
+	border-radius: var(--velocity-radius-sm);
+	overflow: hidden;
+}
+
+.monaco-workbench .monaco-select-box {
+	border-radius: var(--velocity-radius-sm);
+}
+
+/* Rounded toolbar action hover states */
+.monaco-workbench .monaco-action-bar .action-item .action-label.codicon {
+	border-radius: var(--velocity-radius-sm);
+	transition: background-color 120ms ease;
+}
+
+/* Rounded capsule scrollbar sliders */
+.monaco-workbench .monaco-scrollable-element > .scrollbar > .slider {
+	border-radius: 999px;
+}
+
+/* Welcome page polish */
+.monaco-workbench .part.editor > .content .gettingStartedContainer .getting-started-category {
+	border-radius: var(--velocity-radius-md);
+	transition: background-color 140ms ease, transform 140ms ease;
+}
+
+.monaco-workbench .part.editor > .content .gettingStartedContainer .getting-started-category:hover {
+	transform: translateY(-1px);
+}
+
+/* Custom Velocity Activity Bar Icons (Lucide-inspired rounded geometric strokes) */
+.monaco-workbench .part.activitybar > .content :not(.monaco-menu) > .monaco-action-bar .action-label.codicon-explorer-view-icon::before,
+.monaco-workbench .part.activitybar > .content :not(.monaco-menu) > .monaco-action-bar .action-label.codicon-search-view-icon::before,
+.monaco-workbench .part.activitybar > .content :not(.monaco-menu) > .monaco-action-bar .action-label.codicon-source-control-view-icon::before,
+.monaco-workbench .part.activitybar > .content :not(.monaco-menu) > .monaco-action-bar .action-label.codicon-run-view-icon::before,
+.monaco-workbench .part.activitybar > .content :not(.monaco-menu) > .monaco-action-bar .action-label.codicon-debug-alt::before,
+.monaco-workbench .part.activitybar > .content :not(.monaco-menu) > .monaco-action-bar .action-label.codicon-extensions-view-icon::before,
+.monaco-workbench .part.activitybar > .content :not(.monaco-menu) > .monaco-action-bar .action-label.codicon-test-view-icon::before,
+.monaco-workbench .part.activitybar > .content :not(.monaco-menu) > .monaco-action-bar .action-label.codicon-accounts-view-bar-icon::before,
+.monaco-workbench .part.activitybar > .content :not(.monaco-menu) > .monaco-action-bar .action-label.codicon-settings-view-bar-icon::before {
+	content: "" !important;
+	display: block;
+	width: 22px;
+	height: 22px;
+	background-color: currentColor;
+	-webkit-mask-size: contain;
+	-webkit-mask-repeat: no-repeat;
+	-webkit-mask-position: center;
+	mask-size: contain;
+	mask-repeat: no-repeat;
+	mask-position: center;
+}
+
+.monaco-workbench .part.activitybar > .content :not(.monaco-menu) > .monaco-action-bar .action-label.codicon-explorer-view-icon::before {
+	-webkit-mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.75' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V7z'/%3E%3C/svg%3E");
+	mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.75' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V7z'/%3E%3C/svg%3E");
+}
+
+.monaco-workbench .part.activitybar > .content :not(.monaco-menu) > .monaco-action-bar .action-label.codicon-search-view-icon::before {
+	-webkit-mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.75' stroke-linecap='round' stroke-linejoin='round'%3E%3Ccircle cx='11' cy='11' r='7'/%3E%3Cpath d='m20 20-4.2-4.2'/%3E%3C/svg%3E");
+	mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.75' stroke-linecap='round' stroke-linejoin='round'%3E%3Ccircle cx='11' cy='11' r='7'/%3E%3Cpath d='m20 20-4.2-4.2'/%3E%3C/svg%3E");
+}
+
+.monaco-workbench .part.activitybar > .content :not(.monaco-menu) > .monaco-action-bar .action-label.codicon-source-control-view-icon::before {
+	-webkit-mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.75' stroke-linecap='round' stroke-linejoin='round'%3E%3Ccircle cx='6' cy='6' r='2.5'/%3E%3Ccircle cx='18' cy='6' r='2.5'/%3E%3Ccircle cx='6' cy='18' r='2.5'/%3E%3Cpath d='M6 8.5v7'/%3E%3Cpath d='M18 8.5c0 4-3 5-9.5 6'/%3E%3C/svg%3E");
+	mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.75' stroke-linecap='round' stroke-linejoin='round'%3E%3Ccircle cx='6' cy='6' r='2.5'/%3E%3Ccircle cx='18' cy='6' r='2.5'/%3E%3Ccircle cx='6' cy='18' r='2.5'/%3E%3Cpath d='M6 8.5v7'/%3E%3Cpath d='M18 8.5c0 4-3 5-9.5 6'/%3E%3C/svg%3E");
+}
+
+.monaco-workbench .part.activitybar > .content :not(.monaco-menu) > .monaco-action-bar .action-label.codicon-run-view-icon::before,
+.monaco-workbench .part.activitybar > .content :not(.monaco-menu) > .monaco-action-bar .action-label.codicon-debug-alt::before {
+	-webkit-mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.75' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpolygon points='7 4 20 12 7 20 7 4'/%3E%3C/svg%3E");
+	mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.75' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpolygon points='7 4 20 12 7 20 7 4'/%3E%3C/svg%3E");
+}
+
+.monaco-workbench .part.activitybar > .content :not(.monaco-menu) > .monaco-action-bar .action-label.codicon-extensions-view-icon::before {
+	-webkit-mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.75' stroke-linecap='round' stroke-linejoin='round'%3E%3Crect x='3' y='3' width='7' height='7' rx='2'/%3E%3Crect x='14' y='3' width='7' height='7' rx='2'/%3E%3Crect x='3' y='14' width='7' height='7' rx='2'/%3E%3Crect x='14' y='14' width='7' height='7' rx='2'/%3E%3C/svg%3E");
+	mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.75' stroke-linecap='round' stroke-linejoin='round'%3E%3Crect x='3' y='3' width='7' height='7' rx='2'/%3E%3Crect x='14' y='3' width='7' height='7' rx='2'/%3E%3Crect x='3' y='14' width='7' height='7' rx='2'/%3E%3Crect x='14' y='14' width='7' height='7' rx='2'/%3E%3C/svg%3E");
+}
+
+.monaco-workbench .part.activitybar > .content :not(.monaco-menu) > .monaco-action-bar .action-label.codicon-test-view-icon::before {
+	-webkit-mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.75' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M10 3v6l-5 9a2 2 0 0 0 1.7 3h10.6a2 2 0 0 0 1.7-3l-5-9V3'/%3E%3Cpath d='M8.5 3h7'/%3E%3Cpath d='M7 15h10'/%3E%3C/svg%3E");
+	mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.75' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M10 3v6l-5 9a2 2 0 0 0 1.7 3h10.6a2 2 0 0 0 1.7-3l-5-9V3'/%3E%3Cpath d='M8.5 3h7'/%3E%3Cpath d='M7 15h10'/%3E%3C/svg%3E");
+}
+
+.monaco-workbench .part.activitybar > .content :not(.monaco-menu) > .monaco-action-bar .action-label.codicon-accounts-view-bar-icon::before {
+	-webkit-mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.75' stroke-linecap='round' stroke-linejoin='round'%3E%3Ccircle cx='12' cy='8' r='4'/%3E%3Cpath d='M5 20a7 7 0 0 1 14 0'/%3E%3C/svg%3E");
+	mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.75' stroke-linecap='round' stroke-linejoin='round'%3E%3Ccircle cx='12' cy='8' r='4'/%3E%3Cpath d='M5 20a7 7 0 0 1 14 0'/%3E%3C/svg%3E");
+}
+
+.monaco-workbench .part.activitybar > .content :not(.monaco-menu) > .monaco-action-bar .action-label.codicon-settings-view-bar-icon::before {
+	-webkit-mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.75' stroke-linecap='round' stroke-linejoin='round'%3E%3Ccircle cx='12' cy='12' r='3'/%3E%3Cpath d='M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09a1.65 1.65 0 0 0-1-1.51 1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09a1.65 1.65 0 0 0 1.51-1 1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z'/%3E%3C/svg%3E");
+	mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.75' stroke-linecap='round' stroke-linejoin='round'%3E%3Ccircle cx='12' cy='12' r='3'/%3E%3Cpath d='M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09a1.65 1.65 0 0 0-1-1.51 1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09a1.65 1.65 0 0 0 1.51-1 1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z'/%3E%3C/svg%3E");
+}

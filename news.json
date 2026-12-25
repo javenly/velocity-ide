@@ -1,0 +1,12 @@
+{
+	"items": [
+		{
+			"id": "velocity-welcome-1",
+			"title": "Welcome to Javenly Velocity",
+			"message": "Edit news.json in your repository and push to publish announcements to all Velocity users.",
+			"severity": "info",
+			"url": "https://github.com/javenly/velocity",
+			"date": "2026-12-25"
+		}
+	]
+}
