@@ -1,0 +1,351 @@
+/*---------------------------------------------------------------------------------------------
+ *  Copyright (c) Javenly Innovations / Dylan Sharma. All rights reserved.
+ *  Licensed under the MIT License. See License.txt in the project root for license information.
+ *--------------------------------------------------------------------------------------------*/
+
+.velocity-pkg-manager {
+	display: flex;
+	flex-direction: column;
+	height: 100%;
+	box-sizing: border-box;
+	overflow: hidden;
+	font-size: 13px;
+	color: var(--vscode-foreground);
+}
+
+/* Source Control style top input + full-width primary button */
+.velocity-pkg-header {
+	display: flex;
+	flex-direction: column;
+	gap: 6px;
+	padding: 4px 12px 8px;
+}
+
+.velocity-pkg-row-controls {
+	display: flex;
+	flex-direction: column;
+	gap: 6px;
+}
+
+.velocity-pkg-input {
+	width: 100%;
+	box-sizing: border-box;
+	padding: 5px 8px;
+	border-radius: 5px;
+	border: 1px solid var(--vscode-input-border, rgba(128, 128, 128, 0.35));
+	background: var(--vscode-input-background);
+	color: var(--vscode-input-foreground);
+	font-size: 13px;
+	line-height: 18px;
+	outline: none;
+}
+
+.velocity-pkg-input:focus {
+	border-color: var(--vscode-focusBorder, #4aa3df);
+}
+
+.velocity-pkg-btn {
+	width: 100%;
+	padding: 5px 10px;
+	border-radius: 5px;
+	border: none;
+	background: var(--vscode-button-background, #4b8bbe);
+	color: var(--vscode-button-foreground, #fff);
+	font-size: 13px;
+	font-weight: 500;
+	cursor: pointer;
+	white-space: nowrap;
+	text-align: center;
+	transition: background-color 120ms ease;
+}
+
+.velocity-pkg-btn:hover {
+	background: var(--vscode-button-hoverBackground);
+}
+
+.velocity-pkg-btn.secondary {
+	background: var(--vscode-button-secondaryBackground);
+	color: var(--vscode-button-secondaryForeground);
+	font-size: 12px;
+	padding: 4px 8px;
+}
+
+.velocity-pkg-btn.secondary:hover {
+	background: var(--vscode-button-secondaryHoverBackground);
+}
+
+.velocity-pkg-pills {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 4px;
+	padding-top: 2px;
+}
+
+.velocity-pkg-pill {
+	display: inline-flex;
+	align-items: center;
+	gap: 4px;
+	padding: 1px 8px;
+	border-radius: 999px;
+	border: 1px solid transparent;
+	background: var(--vscode-editorWidget-background, rgba(128, 128, 128, 0.14));
+	color: var(--vscode-descriptionForeground);
+	font-size: 11px;
+	cursor: pointer;
+}
+
+.velocity-pkg-pill:hover {
+	color: var(--vscode-foreground);
+	background: var(--vscode-list-hoverBackground, rgba(128, 128, 128, 0.22));
+}
+
+.velocity-pkg-pill.active {
+	color: var(--vscode-badge-foreground, #fff);
+	background: var(--vscode-badge-background, #4b8bbe);
+}
+
+.velocity-pkg-pill-count {
+	opacity: 0.85;
+	font-size: 10px;
+}
+
+.velocity-pkg-list {
+	flex: 1;
+	overflow-y: auto;
+	display: flex;
+	flex-direction: column;
+	padding-bottom: 6px;
+}
+
+/* Source Control style section header */
+.velocity-pkg-section-title {
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+	gap: 6px;
+	height: 24px;
+	padding: 0 12px;
+	margin-top: 4px;
+	font-size: 13px;
+	font-weight: 600;
+	color: var(--vscode-foreground);
+	background: transparent;
+}
+
+.velocity-pkg-section-actions {
+	display: flex;
+	align-items: center;
+	gap: 5px;
+}
+
+.velocity-pkg-mini-btn {
+	border: none;
+	border-radius: 4px;
+	padding: 1px 6px;
+	font-size: 10px;
+	font-weight: 600;
+	cursor: pointer;
+	background: transparent;
+	color: var(--vscode-descriptionForeground);
+}
+
+.velocity-pkg-mini-btn:hover {
+	background: var(--vscode-toolbar-hoverBackground, rgba(128, 128, 128, 0.18));
+	color: var(--vscode-foreground);
+}
+
+.velocity-pkg-mini-btn.audit:hover {
+	color: #f59e0b;
+}
+
+/* Solid rounded blue count badge matching Source Control */
+.velocity-pkg-count-badge {
+	min-width: 18px;
+	height: 18px;
+	line-height: 18px;
+	padding: 0 6px;
+	border-radius: 999px;
+	text-align: center;
+	font-size: 11px;
+	font-weight: 600;
+	background: var(--vscode-badge-background, #4b8bbe);
+	color: var(--vscode-badge-foreground, #fff);
+}
+
+/* Compact Source Control single-line rows */
+.velocity-pkg-item {
+	display: flex;
+	flex-direction: column;
+	padding: 2px 12px;
+	cursor: pointer;
+	border-radius: 4px;
+	margin: 0 4px;
+	transition: background-color 80ms ease;
+}
+
+.velocity-pkg-item:hover {
+	background: var(--vscode-list-hoverBackground, rgba(128, 128, 128, 0.14));
+}
+
+.velocity-pkg-item.expanded {
+	background: var(--vscode-list-inactiveSelectionBackground, rgba(128, 128, 128, 0.16));
+	padding-bottom: 6px;
+}
+
+.velocity-pkg-item-row {
+	display: flex;
+	align-items: center;
+	gap: 8px;
+	min-height: 24px;
+}
+
+.velocity-pkg-icon-tile {
+	width: 16px;
+	height: 16px;
+	border-radius: 3px;
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	flex-shrink: 0;
+	font-size: 8px;
+	font-weight: 800;
+	letter-spacing: -0.02em;
+	text-transform: uppercase;
+	color: #fff;
+}
+
+.velocity-pkg-icon-tile.pnpm { background: #f69220; }
+.velocity-pkg-icon-tile.npm { background: #cb3837; }
+.velocity-pkg-icon-tile.yarn { background: #2c8ebb; }
+.velocity-pkg-icon-tile.pip { background: #3776ab; }
+.velocity-pkg-icon-tile.composer { background: #885630; }
+.velocity-pkg-icon-tile.conan { background: #008080; }
+.velocity-pkg-icon-tile.script { background: #4b8bbe; }
+
+.velocity-pkg-item-body {
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+	min-width: 0;
+	flex: 1;
+	gap: 8px;
+}
+
+.velocity-pkg-item-top {
+	display: flex;
+	align-items: baseline;
+	gap: 7px;
+	min-width: 0;
+	flex: 1;
+}
+
+.velocity-pkg-item-name {
+	font-size: 13px;
+	font-weight: 400;
+	white-space: nowrap;
+	overflow: hidden;
+	text-overflow: ellipsis;
+	color: var(--vscode-foreground);
+}
+
+.velocity-pkg-item-version {
+	font-size: 12px;
+	color: var(--vscode-descriptionForeground);
+	white-space: nowrap;
+	flex-shrink: 0;
+	opacity: 0.78;
+}
+
+.velocity-pkg-item-bottom {
+	display: flex;
+	align-items: center;
+	gap: 6px;
+	flex-shrink: 0;
+}
+
+.velocity-pkg-item-desc {
+	display: none;
+}
+
+.velocity-pkg-row-actions {
+	display: flex;
+	gap: 4px;
+	opacity: 0;
+	transition: opacity 80ms ease;
+}
+
+.velocity-pkg-item:hover .velocity-pkg-row-actions,
+.velocity-pkg-item.expanded .velocity-pkg-row-actions,
+.velocity-pkg-item:focus-within .velocity-pkg-row-actions {
+	opacity: 1;
+}
+
+.velocity-pkg-action-pill {
+	border: none;
+	border-radius: 4px;
+	padding: 1px 6px;
+	font-size: 10px;
+	font-weight: 600;
+	cursor: pointer;
+	color: var(--vscode-foreground);
+	background: var(--vscode-toolbar-hoverBackground, rgba(128, 128, 128, 0.22));
+	white-space: nowrap;
+}
+
+.velocity-pkg-action-pill.primary {
+	background: var(--vscode-button-background, #4b8bbe);
+	color: var(--vscode-button-foreground, #fff);
+}
+
+.velocity-pkg-action-pill.danger:hover {
+	background: #d13438;
+	color: #fff;
+}
+
+.velocity-pkg-action-pill.update:hover {
+	background: #4b8bbe;
+	color: #fff;
+}
+
+.velocity-pkg-inspector {
+	margin-top: 6px;
+	margin-left: 24px;
+	padding: 6px 8px;
+	border-radius: 5px;
+	background: var(--vscode-editor-background);
+	border: 1px solid var(--vscode-widget-border, rgba(128, 128, 128, 0.2));
+	display: flex;
+	flex-direction: column;
+	gap: 4px;
+	font-size: 11px;
+	line-height: 1.45;
+}
+
+.velocity-pkg-inspector-desc {
+	color: var(--vscode-foreground);
+}
+
+.velocity-pkg-inspector-meta {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 10px;
+	color: var(--vscode-descriptionForeground);
+}
+
+.velocity-pkg-inspector-link {
+	color: #4aa3df;
+	cursor: pointer;
+	text-decoration: underline;
+	background: none;
+	border: none;
+	padding: 0;
+	font-size: 11px;
+	text-align: left;
+}
+
+.velocity-pkg-empty {
+	padding: 14px 12px;
+	font-size: 12px;
+	color: var(--vscode-descriptionForeground);
+	line-height: 1.5;
+}
