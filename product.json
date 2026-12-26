@@ -5,6 +5,7 @@
 	"dataFolderName": ".velocity",
 	"sharedDataFolderName": ".velocity-shared",
 	"win32MutexName": "velocity",
+	"win32VersionedUpdate": true,
 	"licenseName": "MIT",
 	"licenseUrl": "https://github.com/javenly/velocity-ide/blob/main/LICENSE.txt",
 	"serverLicenseUrl": "https://github.com/javenly/velocity-ide/blob/main/LICENSE.txt",

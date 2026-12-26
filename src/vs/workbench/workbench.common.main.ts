@@ -265,9 +265,6 @@ import './contrib/sessions/providers/remoteAgentHost/browser/editorCloudSandboxP
 // Screenshot Tool
 import './contrib/screenshotTool/browser/screenshotTool.contribution.js';
 
-// Velocity News (archived)
-// import './contrib/velocityNews/browser/velocityNews.contribution.js';
-
 // Javenly Account (Supabase Auth: GitHub + Email) (archived)
 // import './contrib/javenlyAuth/browser/javenlyAuth.contribution.js';
 // Package Manager (npm, pnpm, yarn, pip, composer, Conan)

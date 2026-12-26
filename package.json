@@ -1,6 +1,6 @@
 {
   "name": "javenly-velocity",
-  "version": "1.152.0",
+  "version": "1.152.1",
   "packageManager": "pnpm@12.26.0",
   "distro": "68e9372622ada6bf0eae5004d8039dde8e497a13",
   "nativeBuild": {
