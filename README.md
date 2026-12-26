@@ -28,7 +28,7 @@ Launch in development mode:
 
 ## Issues & Feedback
 
-* [Report bugs and feature requests](https://github.com/javenly/velocity/issues/new)
+* [Report bugs and feature requests](https://github.com/javenly/velocity-ide/issues/new)
 
 ## Bundled Extensions
 

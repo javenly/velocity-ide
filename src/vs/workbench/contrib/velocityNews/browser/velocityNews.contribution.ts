@@ -19,7 +19,7 @@ import { IStorageService, StorageScope, StorageTarget } from '../../../../platfo
 import { IWorkbenchContribution, WorkbenchPhase, registerWorkbenchContribution2 } from '../../../common/contributions.js';
 
 const SEEN_NEWS_STORAGE_KEY = 'velocity.news.seenIds';
-const DEFAULT_FEED_URL = 'https://raw.githubusercontent.com/javenly/velocity/main/news.json';
+const DEFAULT_FEED_URL = 'https://raw.githubusercontent.com/javenly/velocity-ide/main/news.json';
 
 interface IVelocityNewsItem {
 	readonly id: string;
