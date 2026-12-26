@@ -270,7 +270,6 @@ import './contrib/screenshotTool/browser/screenshotTool.contribution.js';
 
 // Javenly Account (Supabase Auth: GitHub + Email) (archived)
 // import './contrib/javenlyAuth/browser/javenlyAuth.contribution.js';
-
 // Package Manager (npm, pnpm, yarn, pip, composer, Conan)
 import './contrib/packageManager/browser/packageManager.contribution.js';
 
