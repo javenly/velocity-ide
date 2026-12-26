@@ -128,10 +128,10 @@ else {
 			applicationName: 'velocity',
 			dataFolderName: '.velocity',
 			urlProtocol: 'velocity',
-			reportIssueUrl: 'https://github.com/javenly/velocity/issues/new',
+			reportIssueUrl: 'https://github.com/javenly/velocity-ide/issues/new',
 			licenseName: 'MIT',
-			licenseUrl: 'https://github.com/javenly/velocity/blob/main/LICENSE.txt',
-			serverLicenseUrl: 'https://github.com/javenly/velocity/blob/main/LICENSE.txt',
+			licenseUrl: 'https://github.com/javenly/velocity-ide/blob/main/LICENSE.txt',
+			serverLicenseUrl: 'https://github.com/javenly/velocity-ide/blob/main/LICENSE.txt',
 			defaultChatAgent: ARCHIVED_DEFAULT_CHAT_AGENT
 		});
 	}

@@ -4,23 +4,22 @@
  *--------------------------------------------------------------------------------------------*/
 
 import { CancellationToken, CancellationTokenSource } from '../../../../base/common/cancellation.js';
+import { Codicon } from '../../../../base/common/codicons.js';
 import { Disposable } from '../../../../base/common/lifecycle.js';
-import { URI } from '../../../../base/common/uri.js';
 import { localize, localize2 } from '../../../../nls.js';
-import { Action2, registerAction2 } from '../../../../platform/actions/common/actions.js';
+import { Action2, MenuId, registerAction2 } from '../../../../platform/actions/common/actions.js';
 import { IConfigurationService } from '../../../../platform/configuration/common/configuration.js';
 import { ConfigurationScope, Extensions as ConfigurationExtensions, IConfigurationRegistry } from '../../../../platform/configuration/common/configurationRegistry.js';
 import { ServicesAccessor } from '../../../../platform/instantiation/common/instantiation.js';
 import { ILogService } from '../../../../platform/log/common/log.js';
 import { INotificationService, Severity } from '../../../../platform/notification/common/notification.js';
-import { IOpenerService } from '../../../../platform/opener/common/opener.js';
 import { Registry } from '../../../../platform/registry/common/platform.js';
 import { IRequestService, asJson } from '../../../../platform/request/common/request.js';
 import { IStorageService, StorageScope, StorageTarget } from '../../../../platform/storage/common/storage.js';
 import { IWorkbenchContribution, WorkbenchPhase, registerWorkbenchContribution2 } from '../../../common/contributions.js';
 
 const SEEN_NEWS_STORAGE_KEY = 'velocity.news.seenIds';
-const DEFAULT_FEED_URL = 'https://raw.githubusercontent.com/javenly/velocity/main/news.json';
+const DEFAULT_FEED_URL = 'https://raw.githubusercontent.com/javenly/velocity-ide/main/news.json';
 
 interface IVelocityNewsItem {
 	readonly id: string;
@@ -68,7 +67,6 @@ async function fetchAndShowVelocityNews(
 	configurationService: IConfigurationService,
 	storageService: IStorageService,
 	notificationService: INotificationService,
-	openerService: IOpenerService,
 	logService: ILogService,
 	token: CancellationToken,
 	forceShow: boolean
@@ -116,21 +114,10 @@ async function fetchAndShowVelocityNews(
 		}
 
 		const fullMessage = item.title ? `${item.title}: ${item.message}` : item.message;
-		const actions = item.url ? {
-			primary: [{
-				id: `velocity.news.open.${item.id}`,
-				label: localize('velocityNews.readMore', "Read More"),
-				tooltip: item.url,
-				class: undefined,
-				enabled: true,
-				run: () => openerService.open(URI.parse(item.url!))
-			}]
-		} : undefined;
 
 		notificationService.notify({
 			severity: getSeverity(item.severity),
-			message: fullMessage,
-			actions
+			message: fullMessage
 		});
 
 		seen.add(item.id);
@@ -153,7 +140,6 @@ class VelocityNewsContribution extends Disposable implements IWorkbenchContribut
 		@IRequestService private readonly requestService: IRequestService,
 		@IStorageService private readonly storageService: IStorageService,
 		@INotificationService private readonly notificationService: INotificationService,
-		@IOpenerService private readonly openerService: IOpenerService,
 		@ILogService private readonly logService: ILogService,
 	) {
 		super();
@@ -168,7 +154,6 @@ class VelocityNewsContribution extends Disposable implements IWorkbenchContribut
 			this.configurationService,
 			this.storageService,
 			this.notificationService,
-			this.openerService,
 			this.logService,
 			cts.token,
 			false
@@ -201,9 +186,15 @@ registerAction2(class CheckVelocityNewsAction extends Action2 {
 	constructor() {
 		super({
 			id: 'velocity.news.check',
-			title: localize2('velocityNews.check', "Check for News"),
+			title: localize2('velocityNews.check', "Velocity News"),
 			category: localize2('velocityNews.category', "Velocity"),
-			f1: true
+			icon: Codicon.bell,
+			f1: true,
+			menu: [{
+				id: MenuId.LayoutControlMenu,
+				group: 'z_velocity',
+				order: 0
+			}]
 		});
 	}
 
@@ -212,11 +203,10 @@ registerAction2(class CheckVelocityNewsAction extends Action2 {
 		const configurationService = accessor.get(IConfigurationService);
 		const storageService = accessor.get(IStorageService);
 		const notificationService = accessor.get(INotificationService);
-		const openerService = accessor.get(IOpenerService);
 		const logService = accessor.get(ILogService);
 		const cts = new CancellationTokenSource();
 		try {
-			await fetchAndShowVelocityNews(requestService, configurationService, storageService, notificationService, openerService, logService, cts.token, true);
+			await fetchAndShowVelocityNews(requestService, configurationService, storageService, notificationService, logService, cts.token, true);
 		} finally {
 			cts.dispose();
 		}

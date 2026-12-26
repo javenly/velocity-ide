@@ -126,6 +126,8 @@
 .monaco-workbench .part.activitybar > .content :not(.monaco-menu) > .monaco-action-bar .action-label.codicon-run-view-icon::before,
 .monaco-workbench .part.activitybar > .content :not(.monaco-menu) > .monaco-action-bar .action-label.codicon-debug-alt::before,
 .monaco-workbench .part.activitybar > .content :not(.monaco-menu) > .monaco-action-bar .action-label.codicon-extensions-view-icon::before,
+.monaco-workbench .part.activitybar > .content :not(.monaco-menu) > .monaco-action-bar .action-label.codicon-package-manager-view-icon::before,
+.monaco-workbench .part.activitybar > .content :not(.monaco-menu) > .monaco-action-bar .action-label.codicon-media-browser-view-icon::before,
 .monaco-workbench .part.activitybar > .content :not(.monaco-menu) > .monaco-action-bar .action-label.codicon-test-view-icon::before,
 .monaco-workbench .part.activitybar > .content :not(.monaco-menu) > .monaco-action-bar .action-label.codicon-accounts-view-bar-icon::before,
 .monaco-workbench .part.activitybar > .content :not(.monaco-menu) > .monaco-action-bar .action-label.codicon-settings-view-bar-icon::before {
@@ -166,6 +168,16 @@
 .monaco-workbench .part.activitybar > .content :not(.monaco-menu) > .monaco-action-bar .action-label.codicon-extensions-view-icon::before {
 	-webkit-mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.75' stroke-linecap='round' stroke-linejoin='round'%3E%3Crect x='3' y='3' width='7' height='7' rx='2'/%3E%3Crect x='14' y='3' width='7' height='7' rx='2'/%3E%3Crect x='3' y='14' width='7' height='7' rx='2'/%3E%3Crect x='14' y='14' width='7' height='7' rx='2'/%3E%3C/svg%3E");
 	mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.75' stroke-linecap='round' stroke-linejoin='round'%3E%3Crect x='3' y='3' width='7' height='7' rx='2'/%3E%3Crect x='14' y='3' width='7' height='7' rx='2'/%3E%3Crect x='3' y='14' width='7' height='7' rx='2'/%3E%3Crect x='14' y='14' width='7' height='7' rx='2'/%3E%3C/svg%3E");
+}
+
+.monaco-workbench .part.activitybar > .content :not(.monaco-menu) > .monaco-action-bar .action-label.codicon-package-manager-view-icon::before {
+	-webkit-mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.75' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M16.5 9.4 7.55 4.24'/%3E%3Cpath d='M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z'/%3E%3Cpolyline points='3.29 7 12 12 20.71 7'/%3E%3Cline x1='12' y1='22' x2='12' y2='12'/%3E%3C/svg%3E");
+	mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.75' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M16.5 9.4 7.55 4.24'/%3E%3Cpath d='M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z'/%3E%3Cpolyline points='3.29 7 12 12 20.71 7'/%3E%3Cline x1='12' y1='22' x2='12' y2='12'/%3E%3C/svg%3E");
+}
+
+.monaco-workbench .part.activitybar > .content :not(.monaco-menu) > .monaco-action-bar .action-label.codicon-media-browser-view-icon::before {
+	-webkit-mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.75' stroke-linecap='round' stroke-linejoin='round'%3E%3Crect x='3' y='3' width='18' height='18' rx='3'/%3E%3Ccircle cx='8.5' cy='8.5' r='1.5'/%3E%3Cpath d='m21 15-5-5L5 21'/%3E%3C/svg%3E");
+	mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.75' stroke-linecap='round' stroke-linejoin='round'%3E%3Crect x='3' y='3' width='18' height='18' rx='3'/%3E%3Ccircle cx='8.5' cy='8.5' r='1.5'/%3E%3Cpath d='m21 15-5-5L5 21'/%3E%3C/svg%3E");
 }
 
 .monaco-workbench .part.activitybar > .content :not(.monaco-menu) > .monaco-action-bar .action-label.codicon-test-view-icon::before {

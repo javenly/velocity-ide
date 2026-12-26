@@ -224,37 +224,13 @@ export const startEntries: GettingStartedStartEntryContent = [
 
 const Button = (title: string, href: string) => `[${title}](${href})`;
 
-const CopilotStepTitle = localize('gettingStarted.copilotSetup.title', "Use AI features with Copilot for free");
-const CopilotDescription = localize({ key: 'gettingStarted.copilotSetup.description', comment: ['{Locked="["}', '{Locked="]({0})"}'] }, "You can use [Copilot]({0}) to generate code across multiple files, fix errors, ask questions about your code, and much more using natural language.", defaultChat.documentationUrl ?? '');
-const CopilotTermsString = localize({ key: 'gettingStarted.copilotSetup.terms', comment: ['{Locked="]({2})"}', '{Locked="]({3})"}'] }, "By continuing with {0} Copilot, you agree to {1}'s [Terms]({2}) and [Privacy Statement]({3})", defaultChat.provider.default.name, defaultChat.provider.default.name, defaultChat.termsStatementUrl, defaultChat.privacyStatementUrl);
-const CopilotAnonymousButton = Button(localize('setupCopilotButton.setup', "Use AI Features"), `command:workbench.action.chat.triggerSetupAnonymousWithoutDialog`);
-const CopilotSignedOutButton = Button(localize('setupCopilotButton.setup', "Use AI Features"), `command:workbench.action.chat.triggerSetup`);
-const CopilotSignedInButton = Button(localize('setupCopilotButton.setup', "Use AI Features"), `command:workbench.action.chat.triggerSetup`);
-const CopilotCompleteButton = Button(localize('setupCopilotButton.chatWithCopilot', "Start to Chat"), 'command:workbench.action.chat.open');
-
-function createCopilotSetupStep(id: string, button: string, when: string, includeTerms: boolean): BuiltinGettingStartedStep {
-	const description = includeTerms ?
-		`${CopilotDescription}\n${CopilotTermsString}\n${button}` :
-		`${CopilotDescription}\n${button}`;
-
-	return {
-		id,
-		title: CopilotStepTitle,
-		description,
-		when: `${when} && !chatSetupHidden && !chatSetupDisabledInWorkspace`,
-		media: {
-			type: 'svg', altText: 'Velocity Copilot multi file edits', path: 'multi-file-edits.svg'
-		},
-	};
-}
-
 const copilotTitle = localize('gettingStarted.copilotLevelUp.title', "Get More Out of Copilot");
 
 export const walkthroughs: GettingStartedWalkthroughContent = [
 	{
 		id: 'Setup',
 		title: localize('gettingStarted.setup.title', "Get started with Velocity"),
-		description: localize('gettingStarted.setup.description', "Customize your editor, learn the basics, and start coding"),
+		description: localize('gettingStarted.setup.description', "Learn Velocity's Package Manager, shortcuts, themes, and extensions"),
 		isFeatured: true,
 		icon: setupIcon,
 		when: '!isWeb',
@@ -263,10 +239,20 @@ export const walkthroughs: GettingStartedWalkthroughContent = [
 		content: {
 			type: 'steps',
 			steps: [
-				createCopilotSetupStep('CopilotSetupAnonymous', CopilotAnonymousButton, 'chatAnonymous && !chatSetupCompleted', true),
-				createCopilotSetupStep('CopilotSetupSignedOut', CopilotSignedOutButton, 'chatEntitlementSignedOut && !chatAnonymous && !github.copilot.hasByokModels', false),
-				createCopilotSetupStep('CopilotSetupComplete', CopilotCompleteButton, 'chatSetupCompleted && !chatSetupDisabled && (chatAnonymous || chatPlanPro || chatPlanProPlus || chatPlanMax || chatPlanBusiness || chatPlanEnterprise || chatPlanFree)', false),
-				createCopilotSetupStep('CopilotSetupSignedIn', CopilotSignedInButton, '!chatEntitlementSignedOut && (!chatSetupCompleted || chatSetupDisabled || chatPlanCanSignUp)', false),
+				{
+					id: 'velocityPackageManager',
+					title: localize('gettingStarted.velocityPkg.title', "Manage packages in one place"),
+					description: localize('gettingStarted.velocityPkg.description.interpolated', "Velocity automatically detects **npm, pnpm, Yarn, pip, Composer, and Conan** in your workspace.\n\nSearch online registries, inspect package details, run project scripts, update outdated dependencies, and run security audits — all from the sidebar.\n{0}", Button(localize('openPkgManager', "Open Package Manager"), 'command:workbench.view.packageManager.list.focus')),
+					completionEvents: ['onCommand:workbench.view.packageManager.list.focus'],
+					media: { type: 'svg', altText: 'Velocity Package Manager', path: 'extensions.svg' }
+				},
+				{
+					id: 'velocityCommandPalette',
+					title: localize('gettingStarted.velocityPalette.title', "Move fast with the Command Palette"),
+					description: localize('gettingStarted.velocityPalette.description.interpolated', "Press **Ctrl+Shift+P** (or **Cmd+Shift+P** on macOS) to run any command, jump to settings, switch themes, or toggle panels without leaving your keyboard.\n{0}", Button(localize('openPalette', "Open Command Palette"), 'command:workbench.action.showCommands')),
+					completionEvents: ['onCommand:workbench.action.showCommands'],
+					media: { type: 'svg', altText: 'Velocity Command Palette', path: 'commandPalette.svg' }
+				},
 				{
 					id: 'pickColorTheme',
 					title: localize('gettingStarted.pickColor.title', "Choose your theme"),
@@ -278,10 +264,11 @@ export const walkthroughs: GettingStartedWalkthroughContent = [
 					media: { type: 'markdown', path: 'theme_picker', }
 				},
 				{
-					id: 'videoTutorial',
-					title: localize('gettingStarted.videoTutorial.title', "Watch video tutorials"),
-					description: localize('gettingStarted.videoTutorial.description.interpolated', "Watch the first in a series of short & practical video tutorials for Velocity's key features.\n{0}", Button(localize('watch', "Watch Tutorial"), 'https://aka.ms/vscode-getting-started-video')),
-					media: { type: 'svg', altText: 'Velocity Settings', path: 'learn.svg' },
+					id: 'velocityExtensions',
+					title: localize('gettingStarted.velocityExtensions.title', "Supercharge with extensions"),
+					description: localize('gettingStarted.velocityExtensions.description.interpolated', "Browse themes, debuggers, linters, and language support in the Extensions panel.\n\nVelocity also ships with **Modern Color Icons** enabled by default and a clean rounded UI.\n{0}", Button(localize('openExtensions', "Browse Extensions"), 'command:workbench.view.extensions')),
+					completionEvents: ['onCommand:workbench.view.extensions'],
+					media: { type: 'svg', altText: 'Velocity Extensions', path: 'extensions.svg' }
 				}
 			]
 		}
