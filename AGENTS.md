@@ -83,10 +83,10 @@ Registered in `src/vs/workbench/workbench.common.main.ts`:
 - **Dev run:** `.\scripts\code.bat` (needs `pnpm.cmd` on `PATH`; set `VSCODE_SKIP_PRELAUNCH=1` to skip `preLaunch.ts`).
 - **Build installer pipeline:**
   ```powershell
-  npx pnpm run gulp vscode-win32-arm64-min
-  npx pnpm run gulp vscode-win32-arm64-inno-updater
-  npx pnpm run gulp vscode-win32-arm64-user-setup
-  node cloudflare-updates/scripts/generate-update-manifest.mjs
+npx pnpm run gulp vscode-win32-arm64-min
+npx pnpm run gulp vscode-win32-arm64-inno-updater
+npx pnpm run gulp vscode-win32-arm64-user-setup
+node cloudflare-updates/scripts/generate-update-manifest.mjs
   ```
 - **Known build details:**
   - `vscode-win32-arm64-min` completes `package-win32-arm64` cleanly and may fail at the final optional `signtool.exe` step when no code-signing tool is installed — proceed to `inno-updater` and `user-setup`.
